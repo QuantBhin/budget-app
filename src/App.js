@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
 import './App.css';
 
 function App() {
@@ -118,20 +117,6 @@ ${message}
     return { total, remaining, percentage };
   };
 
-  const getCategoryBreakdown = (month) => {
-    const monthData = data[month];
-    if (!monthData) return [];
-
-    const categories = {};
-    monthData.transactions.forEach(t => {
-      categories[t.category] = (categories[t.category] || 0) + t.amount;
-    });
-
-    return Object.entries(categories)
-      .map(([name, value]) => ({ name, value }))
-      .sort((a, b) => b.value - a.value);
-  };
-
   const getTop5 = (month) => {
     const monthData = data[month];
     if (!monthData) return [];
@@ -141,7 +126,6 @@ ${message}
   };
 
   const currentStats = getMonthStats(currentMonth);
-  const COLORS = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#4a3aa7'];
 
   return (
     <div className="container">
