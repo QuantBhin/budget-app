@@ -25,46 +25,22 @@ function App() {
   const parseKakaoMessage = async (message) => {
     try {
       setLoading(true);
-      const response = await fetch('https://api.anthropic.com/v1/messages', {
+      const response = await fetch('/api/parse', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          model: 'claude-sonnet-4-6',
-          max_tokens: 200,
-          messages: [{
-            role: 'user',
-            content: `은행 카톡 메시지에서 다음을 추출해서 JSON으로만 반환해줘:
-- amount (숫자로만, 예: 7500)
-- merchant (가맹점명)
-- card (카드사: 현대 or 삼성 or 기타)
-- date (날짜, YYYY-MM-DD)
-
-메시지:
-${message}
-
-응답 형식만:
-{"amount": 7500, "merchant": "스타벅스", "category": "카페", "card": "삼성"}
-
-카테고리는 자동 판단: 카페, 외식, 마트, 고정비, 투자, 기타`
-          }]
-        })
+        body: JSON.stringify({ message })
       });
 
       const result = await response.json();
+      
       if (result.error) {
         console.error('API Error:', result.error);
         return null;
       }
 
-      const content = result.content[0].text;
-      const jsonMatch = content.match(/\{[^}]+\}/);
-      
-      if (jsonMatch) {
-        return JSON.parse(jsonMatch[0]);
-      }
-      return null;
+      return result;
     } catch (error) {
       console.error('파싱 실패:', error);
       return null;
